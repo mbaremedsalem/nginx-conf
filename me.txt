@@ -1,0 +1,145 @@
+1. Vérifier si le port 8088 est utilisé
+Pour vérifier si le port 8088 est déjà utilisé par une autre application, vous pouvez utiliser la commande suivante :
+
+sudo lsof -i :8088
+
+/appli/frontend-intranet/src/assets
+srv-appli
+#1c8244
+In$eUr!3110**
+
+db dev 
+dev
+dev2025**
+root
+EuTech@2025!!
+
+system
+aub2025**
+ Megrap
+
+/home/oracle/oracle/network/admin/listener.ora
+exploi
+tfg2024**
+
+cd 
+chmod -R 777 /appli/frontend-intranet/
+
+
+server {
+    listen 80;
+    server_name appliaub;
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    listen 8000 ssl;  # Change from 8000 to 443, the standard HTTPS port
+    server_name appliaub;
+
+    ssl_certificate /etc/ssl/certs/nginx-selfsigned.crt;
+    ssl_certificate_key /etc/ssl/private/nginx-selfsigned.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+    ssl_ciphers "EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH";
+    ssl_ecdh_curve secp384r1;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+
+
+    location / {
+        proxy_pass http://appliaub:82;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/ {
+        proxy_pass http://unix:/appli/Intranet/app.sock;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    location /admin {
+        proxy_pass http://unix:/appli/Intranet/app.sock;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /static/ {
+        autoindex on;
+        alias /appli/Intranet/static/;
+    }
+
+    location /media/ {
+        autoindex on;
+        alias /appli/Intranet/media/;
+    }
+}
+
+
+----
+server {
+    listen 82 ssl;
+    server_name appliaub;
+    ssl_certificate /etc/ssl/certs/nginx-selfsigned.crt;
+    ssl_certificate_key /etc/ssl/private/nginx-selfsigned.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+    ssl_ciphers "EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH";
+    ssl_ecdh_curve secp384r1;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    location / {
+        root /appli/frontend-intranet/dist/front-intranet;
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /static/ {
+        alias /appli/frontend-intranet/dist/front-intranet/static/;
+    }
+
+    location /media/ {
+        alias /appli/frontend-intranet/dist/front-intranet/media/;
+    }
+}
+----
+import { API_BASE_URL, url } from '../base/base_url';
+
+${url}
+{{my_url}}
+
+
+lient  pour certificat
+https://chatgpt.com/share/c73dd3fc-4b14-4647-bf75-d3f326d14cd8
+
+
+
+
+server {
+    listen 8088;
+    server_name 192.168.10.15;
+
+    location / {
+        proxy_pass http://unix:/appli/amortissement/app.sock;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /static/ {
+        alias /appli/amortissement/static/;
+    }
+
+    location /media/ {
+        alias /appli/amortissement/media/;
+    }
+}
